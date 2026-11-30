@@ -120,7 +120,7 @@ private theorem coefficient_apply (k j : ℕ) (f : ArithmeticFunction ℝ) (n : 
     rw [← zsmul_eq_mul, ← zsmul_eq_mul]
     rfl
   calc
-    _ = ((((-1 : ℤ) ^ j * (k.choose (j + 1) : ℤ)) : ℤ) : ArithmeticFunction ℝ) * f) n := by
+    _ = ((((-1 : ℤ) ^ j * (k.choose (j + 1) : ℤ)) : ArithmeticFunction ℝ) * f) n := by
       push_cast
       rfl
     _ = _ := by
