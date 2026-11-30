@@ -1,0 +1,33 @@
+name: Lean CI
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build Lean modules (with Mathlib + GitHub cache)
+        uses: leanprover/lean-action@v1
+        with:
+          build: true
+          test: false
+          lint: false
+          use-mathlib-cache: true
+          use-github-cache: true
+          build-args: "MPR"
+
+      - name: Compile auxiliary modules in the same job
+        run: |
+          lake env lean MPR/DyadicPartition.lean
+          lake env lean MPR/Asymptotics.lean
+          lake env lean MPR/BlockBounds.lean
