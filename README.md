@@ -28,19 +28,23 @@ depends only on Lean's standard `propext`, `Classical.choice`, `Quot.sound`.
 
 ## Statement cross-check
 
-The precise paper statement is quoted in the module docstring and in `MPRMain`. For an independent
-human-written Lean statement of the same Maynard--Pandey--Radziwiłł bound in the form used by the
-literature, see:
+The precise paper statement is quoted in the module docstring and in `MPRMain`. I searched
+public Lean repositories for an existing formally verified statement of Theorem 1.1; the
+closest references are:
 
-- `sthubbar/goldbach-lean`, `entries/gallagher1975/LeanLab/Linnik/U1426ChainWire.lean`,
-  definition `MinorSup1924` (the cited MPR bound in the consequence form used by Li--Liu).
 - `ImperialCollegeLondon/AnnalsChallenge`,
   `AnnalsChallenge/AnnalsOfMathematics/2026-203-2-LargeValueEstimates.lean`,
-  `LargeValueEstimates.theorem_1_1` (the human-written formal statement of the Guth--Maynard
-  large-value input used in the paper).
+  `LargeValueEstimates.theorem_1_1`: a human-written Lean **statement** of the Guth--Maynard
+  large-value theorem (an input to the MPR paper), with `sorry`.
+- `sthubbar/goldbach-lean`, `entries/gallagher1975/LeanLab/Linnik/U1426ChainWire.lean`,
+  definition `MinorSup1924`: the MPR bound in the consequence form cited by Li--Liu. The
+  repository itself states that its code is AI-written and that no human expert has reviewed
+  the mathematics.
 
-Those files are external references for statement alignment; this repository does not import
-them, because they live in separate large projects.
+**No complete human-verified Lean proof or statement of MPR Theorem 1.1 was found publicly.**
+`MPRMain` is a direct transcription of the paper's displayed formula; `STATEMENT.md` records the
+cross-check and this caveat. A human reviewer or the paper authors should still confirm the
+transcription before it is treated as authoritative.
 
 ## Build
 

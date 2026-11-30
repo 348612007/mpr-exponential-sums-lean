@@ -9,8 +9,11 @@ expensive Mathlib dependency warm.
 |---|---|---|
 | `Combinatorial.lean` | Lemma 3.2 | complete, no sorry |
 | `MellinBounds.lean` | Lemma 3.1 infrastructure | 4 oscillatory-integral bounds are sorry |
-| `LargeValues.lean` | Lemmas 3.4/3.5/3.6 | statements + partial proof; general Montgomery–Vaughan mean value and large-value inputs are sorry |
 | `HeathBrown.lean` | Lemma 3.3 | K=5 convolution identity has one sorry |
 | `Proposition311.lean` | Proposition 3.11 | statement and dependency skeleton; 7 sorries |
 
 The verified Section 4 reduction is in `MPR/ExponentialSumsOverPrimes.lean`.
+
+`LargeValues.lean` is kept in the private Goldbach worktree because it imports the project
+module `Conjectures.Goldbach.MultiplicativeLargeSieve`; it is not part of this self-contained
+public snapshot yet.
