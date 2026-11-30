@@ -31,3 +31,7 @@ jobs:
           lake env lean MPR/DyadicPartition.lean
           lake env lean MPR/Asymptotics.lean
           lake env lean MPR/BlockBounds.lean
+
+      - name: Compile research modules in parallel (4 cores)
+        run: |
+          find research -name '*.lean' -print0 | xargs -0 -P4 -I{} sh -c 'lake env lean "{}"'
